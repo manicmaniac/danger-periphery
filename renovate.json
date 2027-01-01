@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base"
+    "config:recommended"
   ],
   "platformAutomerge": true,
   "packageRules": [
@@ -15,14 +15,11 @@
       "automerge": true
     }
   ],
-  "regexManagers": [
+  "customManagers": [
     {
-      "fileMatch": [
-        "^Rakefile$"
-      ],
-      "matchStrings": [
-        "PERIPHERY_VERSION\\s*=\\s*['\"](?<currentValue>.*)['\"]\\s*\n"
-      ],
+      "customType": "regex",
+      "managerFilePatterns": ["/^Rakefile$/"],
+      "matchStrings": ["PERIPHERY_VERSION\\s*=\\s*['\"](?<currentValue>.*)['\"]\\s*\n"],
       "depNameTemplate": "peripheryapp/periphery",
       "datasourceTemplate": "github-releases"
     }
